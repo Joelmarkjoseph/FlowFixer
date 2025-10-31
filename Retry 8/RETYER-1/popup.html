@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>FlowFixer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="root">
+    <h2>FlowFixer</h2>
+
+    <div id="credentialsBox" class="card">
+      <h3>Credentials (saved once)</h3>
+      <label>Tenant URL</label>
+      <input id="tenantUrl" placeholder="https://<your-tenant>.cfapps..."/>
+      <label>Username</label>
+      <input id="username" />
+      <label>Password</label>
+      <input id="password" type="password" />
+      <div class="row">
+        <button id="saveCreds">Save & Continue</button>
+        <button id="clearCreds">Clear Stored Creds</button>
+      </div>
+      <div class="hint">Tenant URL will be auto-filled from current tab if available.</div>
+    </div>
+
+    <div id="mainBox" style="display:none">
+      <div class="controls">
+        <button id="refreshBtn">Refresh (last hour)</button>
+        <button id="logoutBtn">Clear credentials</button>
+      </div>
+
+      <div id="status" class="muted">Idle</div>
+
+      <div id="listBox" class="card">
+        <h3>Failed messages (last 1 hour)</h3>
+        <div id="messages"></div>
+      </div>
+    </div>
+
+    <!-- Modal for resend endpoint -->
+    <div id="modal" class="modal" style="display:none">
+      <div class="modal-content">
+        <h3>Resend message</h3>
+        <div id="modalInfo" class="muted"></div>
+        <label>Endpoint (paste full URL)</label>
+        <input id="endpointInput" placeholder="https://.../http/YourReceiver"/>
+        <div class="row">
+          <button id="sendBtn">Send</button>
+          <button id="cancelBtn">Cancel</button>
+        </div>
+        <div id="sendResult" class="result"></div>
+      </div>
+    </div>
+
+    <div id="debug" class="muted small">Console logs appear in DevTools (popup) — open DevTools for the popup for details.</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

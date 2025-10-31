@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "FlowFixer",
+  "version": "1.0",
+  "description": "List failed SAP CPI messages (last hour) and resend input payload (ChildCount=2) to a provided endpoint.",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
+  "host_permissions": [
+    "https://*.hana.ondemand.com/*",
+    "https://*.cfapps.us10-001.hana.ondemand.com/*",
+    "https://*.integration-suite.cloud.sap/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  }
+}
